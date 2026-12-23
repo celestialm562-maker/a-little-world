@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="A little Christmas world made for Sneha.">
+  <title>A Little World for My Jaanu Sneha 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="night-sky" aria-hidden="true"></canvas>
+  <div class="ambient ambient--wine" aria-hidden="true"></div>
+  <div class="ambient ambient--gold" aria-hidden="true"></div>
+  <div class="light-string" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <main id="app">
+    <!-- SCREEN 1: WELCOME -->
+    <section class="screen welcome-screen is-active" id="welcome-screen" aria-labelledby="welcome-title">
+      <div class="moon" aria-hidden="true"><span></span></div>
+      <div class="welcome-content">
+        <p class="eyebrow welcome-date">A CHRISTMAS SURPRISE <span>·</span> 25 DECEMBER 2026</p>
+        <div class="ornament" aria-hidden="true"><span>✦</span><b></b><span>✦</span></div>
+        <h1 id="welcome-title">A Little World<br><em>for My Jaanu Sneha</em></h1>
+        <p class="welcome-subtitle">A Christmas surprise made by<br><strong>Your Potka Ohi <span class="croc">🐊</span><span class="bow">🎀</span></strong></p>
+        <button class="primary-button enter-button" id="enter-button" type="button">
+          <span>Enter our little world</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="welcome-footnote">A little place made with care, just for you.</p>
+      </div>
+      <div class="welcome-horizon" aria-hidden="true"><span class="horizon-tree tree-one">♠</span><span class="horizon-tree tree-two">♠</span></div>
+      <div class="scroll-hint" aria-hidden="true">✧ &nbsp; MADE OF LITTLE THINGS &nbsp; ✧</div>
+    </section>
+
+    <!-- SCREEN 2: GIFT ROOM -->
+    <section class="screen gift-room" id="gift-room" aria-labelledby="room-title" hidden>
+      <header class="room-heading">
+        <p class="eyebrow">A PLACE THAT'S OURS</p>
+        <h2 id="room-title">The Little Gift Room</h2>
+        <p class="room-description">Six little doors. Each one holds a piece of this world.</p>
+        <div class="progress-panel" aria-label="Gift opening progress">
+          <div class="progress-copy"><span id="progress-label">0 of 6 gifts opened</span><span class="progress-sparkle" aria-hidden="true">✧</span></div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-labelledby="progress-label" id="progress-bar"><span id="progress-fill"></span></div>
+        </div>
+      </header>
+
+      <div class="gift-grid" id="gift-grid">
+        <button class="gift-card" type="button" data-gift="beginning" aria-haspopup="dialog">
+          <span class="gift-card-top"><span class="gift-icon">🕯️</span><span class="gift-number">01</span></span>
+          <span class="gift-title">Our Beginning</span><span class="gift-description">Where our story starts</span><span class="gift-open" aria-hidden="true">↗</span>
+        </button>
+        <button class="gift-card" type="button" data-gift="memories" aria-haspopup="dialog">
+          <span class="gift-card-top"><span class="gift-icon">📖</span><span class="gift-number">02</span></span>
+          <span class="gift-title">Little Memories</span><span class="gift-description">The moments worth keeping</span><span class="gift-open" aria-hidden="true">↗</span>
+        </button>
+        <button class="gift-card" type="button" data-gift="kitty" aria-haspopup="dialog">
+          <span class="gift-card-top"><span class="gift-icon">🐈</span><span class="gift-number">03</span></span>
+          <span class="gift-title">Our Little Kitty</span><span class="gift-description">A tiny future roommate</span><span class="gift-open" aria-hidden="true">↗</span>
+        </button>
+        <button class="gift-card" type="button" data-gift="world" aria-haspopup="dialog">
+          <span class="gift-card-top"><span class="gift-icon">✨</span><span class="gift-number">04</span></span>
+          <span class="gift-title">Our Little World</span><span class="gift-description">All the little things you love</span><span class="gift-open" aria-hidden="true">↗</span>
+        </button>
+        <button class="gift-card" type="button" data-gift="someday" aria-haspopup="dialog">
+          <span class="gift-card-top"><span class="gift-icon">🌙</span><span class="gift-number">05</span></span>
+          <span class="gift-title">Someday, Together</span><span class="gift-description">Dreams for another day</span><span class="gift-open" aria-hidden="true">↗</span>
+        </button>
+        <button class="gift-card gift-card--locked" type="button" data-gift="promise" id="promise-card" aria-haspopup="dialog" aria-disabled="true">
+          <span class="gift-card-top"><span class="gift-icon">💌</span><span class="gift-number">06</span></span>
+          <span class="gift-title">A Promise</span><span class="gift-description" id="promise-description">Locked until the other five gifts are opened</span><span class="gift-open" aria-hidden="true">⌑</span>
+          <span class="lock-indicator" id="lock-indicator" aria-hidden="true">🔒</span>
+        </button>
+      </div>
+      <section class="music-panel" aria-labelledby="music-title">
+        <p class="eyebrow">A LITTLE SOUNDTRACK</p>
+        <h3 id="music-title">Songs for our little world</h3>
+        <p class="music-intro">Choose a song and press play whenever you feel like listening. Nothing starts automatically.</p>
+        <label class="visually-hidden" for="song-select">Choose a song</label>
+        <select id="song-select" class="song-select">
+          <option value="X-cQSTPie14">Sugar &amp; Brownies · Dharia</option>
+          <option value="qIfQ9Uuhp1M">Sada Kalo Prem</option>
+          <option value="14GVgpxD-1o">Absurdism · Your favourite</option>
+          <option value="HAcmPcZY6xI">Christmas song</option>
+        </select>
+        <div class="music-actions">
+          <button class="music-button music-button--play" id="song-play" type="button">▶ Play selected song</button>
+          <button class="music-button" id="song-stop" type="button" disabled>Stop</button>
+        </div>
+        <div class="music-player-shell" id="music-player-shell" hidden>
+          <iframe id="music-player" title="Selected song on YouTube" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="music-fallback">If the player is unavailable, <a id="song-fallback-link" href="https://youtu.be/X-cQSTPie14" target="_blank" rel="noopener noreferrer">open the song on YouTube</a>.</p>
+        <p class="music-note">Use the YouTube player controls to pause or resume. YouTube may restrict some embeds.</p>
+      </section>
+      <footer class="room-footer"><span>❄</span> Take your time. There's no hurry here. <span>❄</span></footer>
+      <button class="back-to-welcome" id="back-to-welcome" type="button">← Back to the welcome screen</button>
+    </section>
+  </main>
+
+  <!-- GIFT DETAIL DIALOG -->
+  <div class="dialog-backdrop" id="gift-dialog" aria-hidden="true" hidden>
+    <section class="gift-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close gift">×</button>
+      <div class="dialog-icon" id="dialog-icon" aria-hidden="true">🎁</div>
+      <p class="eyebrow dialog-eyebrow" id="dialog-kicker">A LITTLE SOMETHING</p>
+      <h2 id="dialog-title">A gift for you</h2>
+      <p class="dialog-description" id="dialog-description"></p>
+      <div class="dialog-content" id="dialog-content"></div>
+      <button class="primary-button dialog-done" id="dialog-done" type="button">Back to the gifts <span class="button-arrow" aria-hidden="true">↗</span></button>
+    </section>
+  </div>
+
+  <noscript><p class="noscript-message">Please enable JavaScript to open the gifts in this little world.</p></noscript>
+  <script src="script.js" defer></script>
+</body>
+</html>
